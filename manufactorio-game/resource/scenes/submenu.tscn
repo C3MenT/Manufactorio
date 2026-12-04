@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://lr0ua48hu61f"]
+
+[ext_resource type="Script" uid="uid://pxhits0c6l5n" path="res://resource/scenes/submenu.gd" id="1_yi11a"]
+[ext_resource type="Theme" uid="uid://b123h5w4g1h2k" path="res://resource/gamedata/Themes/ManufactorioTitle.tres" id="2_y8o8b"]
+[ext_resource type="Theme" uid="uid://btsyrqr4j4fn1" path="res://resource/gamedata/Themes/ManufactorioMain.tres" id="3_y8o8b"]
+
+[node name="Submenu" type="Control" unique_id=1772478014 node_paths=PackedStringArray("title", "subtitle", "editText", "itemList", "itemFocusedList", "submenuButtons")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_yi11a")
+title = NodePath("FullPad/VBoxContainer/TitlePad/Title")
+subtitle = NodePath("FullPad/VBoxContainer/SubtitlePad/Subtitle")
+editText = NodePath("FullPad/VBoxContainer/EditTextPad/EditText")
+itemList = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/ItemsPad/ItemList")
+itemFocusedList = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/FocusItemPad/FocusItemList")
+submenuButtons = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons")
+
+[node name="FullPad" type="MarginContainer" parent="." unique_id=420995262]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FullPad" unique_id=383248821]
+layout_mode = 2
+alignment = 1
+
+[node name="TitlePad" type="MarginContainer" parent="FullPad/VBoxContainer" unique_id=184683343]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Title" type="Label" parent="FullPad/VBoxContainer/TitlePad" unique_id=1490134676]
+layout_mode = 2
+theme = ExtResource("2_y8o8b")
+text = "Submenu"
+
+[node name="SubtitlePad" type="MarginContainer" parent="FullPad/VBoxContainer" unique_id=285882123]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="SubtitleBG" type="ColorRect" parent="FullPad/VBoxContainer/SubtitlePad" unique_id=1935440058]
+layout_mode = 2
+color = Color(0.1955452, 0.1955451, 0.19554499, 1)
+
+[node name="Subtitle" type="Label" parent="FullPad/VBoxContainer/SubtitlePad" unique_id=1647725479]
+layout_mode = 2
+theme = ExtResource("3_y8o8b")
+text = "Submenu Subtitle"
+
+[node name="EditTextPad" type="MarginContainer" parent="FullPad/VBoxContainer" unique_id=18183513]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.15
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="EditText" type="LineEdit" parent="FullPad/VBoxContainer/EditTextPad" unique_id=1578579523]
+layout_mode = 2
+placeholder_text = "Enter Filter Here"
+
+[node name="ContentPad" type="MarginContainer" parent="FullPad/VBoxContainer" unique_id=314867157]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="FullPad/VBoxContainer/ContentPad" unique_id=317496443]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.9
+
+[node name="VBoxSubButtons" type="VBoxContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer" unique_id=1978210717]
+layout_mode = 2
+alignment = 1
+
+[node name="ItemsPad" type="MarginContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer" unique_id=1638229263]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ItemList" type="ItemList" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/ItemsPad" unique_id=1630630777]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="FocusItemPad" type="MarginContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer" unique_id=579866945]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FocusItemList" type="ItemList" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/FocusItemPad" unique_id=192609425]
+layout_mode = 2
+size_flags_stretch_ratio = 0.8

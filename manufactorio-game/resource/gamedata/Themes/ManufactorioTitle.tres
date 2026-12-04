@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://b123h5w4g1h2k"]
 
-[ext_resource type="FontFile" uid="uid://sgu8k83hf8u1" path="res://resource/data/fonts/gunplay rg.otf" id="1_y7uvb"]
+[ext_resource type="FontFile" uid="uid://sgu8k83hf8u1" path="res://resource/gamedata/fonts/gunplay rg.otf" id="1_y7uvb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c04io"]
 content_margin_left = 4.0

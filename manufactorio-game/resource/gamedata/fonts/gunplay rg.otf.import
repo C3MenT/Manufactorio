@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://sgu8k83hf8u1"
-path="res://.godot/imported/gunplay rg.otf-b92525674dae5cc33b39752a9b63e127.fontdata"
+path="res://.godot/imported/gunplay rg.otf-5b35979b3d2e4e13acc8dc270133f9b0.fontdata"
 
 [deps]
 
-source_file="res://resource/data/fonts/gunplay rg.otf"
-dest_files=["res://.godot/imported/gunplay rg.otf-b92525674dae5cc33b39752a9b63e127.fontdata"]
+source_file="res://resource/gamedata/fonts/gunplay rg.otf"
+dest_files=["res://.godot/imported/gunplay rg.otf-5b35979b3d2e4e13acc8dc270133f9b0.fontdata"]
 
 [params]
 

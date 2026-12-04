@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b17ob7ryio6fe"]
 
-[ext_resource type="Theme" uid="uid://b123h5w4g1h2k" path="res://resource/data/Themes/ManufactorioTitle.tres" id="1_chhqs"]
+[ext_resource type="Theme" uid="uid://b123h5w4g1h2k" path="res://resource/gamedata/Themes/ManufactorioTitle.tres" id="1_chhqs"]
 [ext_resource type="Script" uid="uid://38ntdr1s3x5u" path="res://resource/main_menu.gd" id="1_vhptd"]
-[ext_resource type="Theme" uid="uid://btsyrqr4j4fn1" path="res://resource/data/Themes/ManufactorioMain.tres" id="2_vhptd"]
+[ext_resource type="Theme" uid="uid://btsyrqr4j4fn1" path="res://resource/gamedata/Themes/ManufactorioMain.tres" id="2_vhptd"]
 
 [sub_resource type="Gradient" id="Gradient_glufj"]
 offsets = PackedFloat32Array(0, 0.516, 1)
@@ -16,12 +16,19 @@ script = ExtResource("1_vhptd")
 
 [node name="TitleScreen" type="Control" parent="." unique_id=569719386]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Background" type="Control" parent="TitleScreen" unique_id=1667945125]
-anchors_preset = 0
-offset_right = 1151.0
-offset_bottom = 653.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="TitleScreen/Background" unique_id=1882702539]
 layout_mode = 0
@@ -31,9 +38,12 @@ texture = SubResource("GradientTexture2D_vl7qt")
 expand_mode = 2
 
 [node name="Content" type="VBoxContainer" parent="TitleScreen" unique_id=1953554447]
-layout_mode = 0
-offset_right = 1151.0
-offset_bottom = 649.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 alignment = 1
 
 [node name="Title" type="VBoxContainer" parent="TitleScreen/Content" unique_id=1216548969]

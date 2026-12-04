@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://cur08vmdrtr0k"]
+
+[ext_resource type="Script" uid="uid://b6f85nebktkib" path="res://resource/scenes/game_main.gd" id="1_2krmv"]
+[ext_resource type="PackedScene" uid="uid://b7x4nbtfgis54" path="res://resource/scenes/logistics/logistics.tscn" id="1_nxrtf"]
+[ext_resource type="Theme" uid="uid://btsyrqr4j4fn1" path="res://resource/gamedata/Themes/ManufactorioMain.tres" id="2_mjcpr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vl7qt"]
+bg_color = Color(0.2051174, 0.20511746, 0.20511732, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[node name="MainGame" type="Node2D" unique_id=1777243633 node_paths=PackedStringArray("MainUI", "S_Logistics")]
+script = ExtResource("1_2krmv")
+MainUI = NodePath("MainUI")
+S_Logistics = NodePath("MainUI/HBoxContainer/MainWindow/Logistics")
+
+[node name="MainUI" type="Control" parent="." unique_id=610651293]
+propagate_maximum_size = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1148.0
+offset_bottom = 648.0
+theme = ExtResource("2_mjcpr")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainUI" unique_id=593436025]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sidebar" type="Control" parent="MainUI/HBoxContainer" unique_id=1824345013]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.25
+
+[node name="Bg" type="ColorRect" parent="MainUI/HBoxContainer/Sidebar" unique_id=1243576628]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.38675654, 0.38675666, 0.38675642, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/HBoxContainer/Sidebar" unique_id=168415181]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MoneyDisplayPad" type="MarginContainer" parent="MainUI/HBoxContainer/Sidebar/VBoxContainer" unique_id=1574961411]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/HBoxContainer/Sidebar/VBoxContainer/MoneyDisplayPad" unique_id=1987879129]
+layout_mode = 2
+
+[node name="MoneyLable" type="Label" parent="MainUI/HBoxContainer/Sidebar/VBoxContainer/MoneyDisplayPad/VBoxContainer" unique_id=1351016593]
+layout_mode = 2
+text = "Funds:"
+
+[node name="MoneyDisplay" type="Label" parent="MainUI/HBoxContainer/Sidebar/VBoxContainer/MoneyDisplayPad/VBoxContainer" unique_id=88002062]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_vl7qt")
+text = "$0"
+horizontal_alignment = 1
+
+[node name="MenuButtons" type="VBoxContainer" parent="MainUI/HBoxContainer/Sidebar/VBoxContainer" unique_id=1062125143]
+layout_mode = 2
+alignment = 1
+
+[node name="B_Logistics" type="Button" parent="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons" unique_id=528613508]
+layout_mode = 2
+toggle_mode = true
+text = "Logistics"
+
+[node name="B_Inventory" type="Button" parent="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons" unique_id=1341993330]
+layout_mode = 2
+toggle_mode = true
+text = "Inventory"
+
+[node name="B_Recipes" type="Button" parent="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons" unique_id=1561341578]
+layout_mode = 2
+toggle_mode = true
+text = "Recipes"
+
+[node name="B_Market" type="Button" parent="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons" unique_id=37749653]
+layout_mode = 2
+toggle_mode = true
+text = "Market"
+
+[node name="MainWindow" type="Control" parent="MainUI/HBoxContainer" unique_id=810225894]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.75
+
+[node name="MainBG" type="ColorRect" parent="MainUI/HBoxContainer/MainWindow" unique_id=1126797095]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.69688606, 0.69688606, 0.696886, 1)
+
+[node name="DefaultView" type="Control" parent="MainUI/HBoxContainer/MainWindow" unique_id=492448733]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MainUI/HBoxContainer/MainWindow/DefaultView" unique_id=102147447]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -20.0
+offset_right = 95.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Default View"
+
+[node name="Logistics" parent="MainUI/HBoxContainer/MainWindow" unique_id=1772478014 instance=ExtResource("1_nxrtf")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons/B_Logistics" to="." method="_on_b_logistics_pressed"]
+[connection signal="toggled" from="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons/B_Logistics" to="." method="_on_b_logistics_toggled"]

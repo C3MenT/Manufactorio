@@ -478,3 +478,23 @@ FROM ManufMarket, AvgMarketSaleValue
 WHERE ManufMarket.TotalRev < (0.5 * AvgMarketSaleValue.val);
 
 */
+
+
+-- ----------------------------------------------------------------------------
+-- Statement 31: BiomeDepositItemView
+-- Explanation: List all biome, deposit, and resource ccombinations
+-- ----------------------------------------------------------------------------
+CREATE VIEW BiomeDepositItem AS
+SELECT 
+Biome.biome_key, 
+Biome.name AS biome_name, 
+Deposit.deposit_key, 
+Deposit.purity, 
+Item.item_id, 
+Item.name AS item_name, 
+Item.state,
+Item.tier,
+Item.description
+FROM Biome
+INNER JOIN Deposit ON Biome.biome_key = Deposit.biome_key
+INNER JOIN Item ON Deposit.item_id = Item.item_id;

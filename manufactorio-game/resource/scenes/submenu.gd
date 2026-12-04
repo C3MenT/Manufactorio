@@ -20,6 +20,10 @@ class_name Submenu
 var sub_conn : SQLite
 ## Latest query return
 var latest_res : Array[Dictionary]
+## list of tuples used for main item list
+var main_item_tuples : Array[Dictionary]
+## list of tuples used for foucused item list
+var focused_item_tuples : Array[Dictionary]
 ## Is this submenu open?
 var open : bool = false
 

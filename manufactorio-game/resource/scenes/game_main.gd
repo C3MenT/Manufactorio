@@ -16,7 +16,9 @@ connection.
 
 """ Database Members """
 ## Path to the database in game-relative file system
-var DatabasePath : String = "res://resource/database/Manufactorio.sqlite"
+var DatabasePath : String = "res://resource/database/"
+## Name of the database file
+var DatabaseName : String = "Manufactorio.sqlite"
 ## Current database connection
 var _conn : SQLite
 
@@ -25,7 +27,7 @@ var _conn : SQLite
 func _ready() -> void:
 	""" Database Preparation """
 	## Get new connection to database
-	_conn = PrepareDatabase(DatabasePath)
+	_conn = PrepareDatabase()
 	
 	""" UI Preparation """
 	## Ready the UI
@@ -35,37 +37,35 @@ func _ready() -> void:
 
 ## Function prepares the main UI and does any startup visuals
 func PrepareUI()->void:
-	pass
-	
+	# Hide all Submenus before start
+	S_Logistics.hide()
 
 
 
 ## Function opens the database at the path
-func PrepareDatabase(path : String)->SQLite:
+func PrepareDatabase()->SQLite:
 	# Instantiate new database medium
 	var database : SQLite = SQLite.new()
 	# Provide path
-	database.path = path
+	database.path = DatabasePath + DatabaseName
+	# Make a first backup of database
+	database.backup_to(DatabasePath + "backups/")
 	# Return database connection.
 	return database
-	
-	
-	
-	
-		
-		
 	
 	
 	
 
 ## When the logistics button is pressed.
 ## Doesn't determine screen switches as they are toggled
-## This can be used for sound effects etc. independent
-## of state
+## Just pressed listener can be used for sound effects etc. independent
+## of state.
 func _on_b_logistics_pressed() -> void:
 	pass
 
-## When the button is toggled
+
+
+## When the logistic submenu button is toggled (logistic submenu chosen)
 func _on_b_logistics_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		S_Logistics._on_open(_conn)

@@ -14,6 +14,12 @@ class_name Submenu
 @export var itemFocusedList : ItemList
 ## Submenu buttons
 @export var submenuButtons : VBoxContainer
+## Item display Sub Window, should be shown by default
+@export var itemDisplaySubwindow : HBoxContainer
+## Data Entry Sub Window, should start off hidden
+@export var dataEntrySubwindow : MarginContainer
+## Data Entry Field Container that holds all potential text line entry boxes for parameter inserts
+@export var dataEntryFieldContainer : VBoxContainer
 
 """ Members """
 ## Current connection object copy
@@ -26,9 +32,21 @@ var main_item_tuples : Array[Dictionary]
 var focused_item_tuples : Array[Dictionary]
 ## Is this submenu open?
 var open : bool = false
+## List of active data entry fields added after calls to add_data_entry_field mapped to a name.
+## Should be populated after each add_data_entry_call.
+var data_entry_fields : Dictionary
 
 
-""" Methods """
+
+"""====================== Methods ======================"""
+
+func _ready() -> void:
+	for button in submenuButtons.get_children():
+		if button is Button:
+			button.toggle_mode = true
+
+
+
 ## When the submenu opens
 func _on_open(_conn : SQLite) -> void:
 	# Show the submenu in scene tree
@@ -57,6 +75,23 @@ func _on_close(_conn : SQLite) -> void:
 
 
 
+
+## Show the Item Display Subwindow. For Use with most display functions.
+func show_item_display()->void:
+	itemDisplaySubwindow.show()
+	# hide entry window
+	dataEntrySubwindow.hide()
+	# remove all the text entry fields
+	clear_data_entry_fields()
+	
+## Show the Data Entry Subwindow. For use with input requiring functions.
+func show_entry_display()->void:
+	dataEntrySubwindow.show()
+	# hide item display window
+	itemDisplaySubwindow.hide()
+	
+
+
 ## Query and retrieve result as a list of dictionaries.
 ## All shorthand functions that get the result of subqueries
 ## in GDScript will be called "retrieve" (something) instead of
@@ -75,7 +110,7 @@ func query_and_retrieve(_conn : SQLite, sql : String)->Array[Dictionary]:
 
 
 
-## Populate the item list with a list of items
+## Populate the main item list (left list) with a list of items
 func list_items(items : Array) -> void:
 	# We then populate the ItemList node with a specific list of attributes
 	for item in items:
@@ -83,11 +118,50 @@ func list_items(items : Array) -> void:
 		
 		
 		
-""" Helper Methods """
+""" Additional Helpers """
+
+
 ## Get submenu buttons
 func get_submenu_buttons()->Array:
 	return submenuButtons.get_children()
 
 
+
+## When text is confirmed in the top filter edit text line by the user.
 func _on_edit_text_text_set() -> void:
+	pass # Replace with function body.
+	
+
+
+## Add an edit text line box to the field entry window and return a reference to it.
+## A name identifier must be provided and an optional display hint for the empty box.
+func add_data_entry_field(name : String, hint : String = "")->LineEdit:
+	# Instantiate new text entry line
+	var new_text_field : LineEdit = LineEdit.new()
+	# Add a displayed hint if provided
+	if hint != "":
+		new_text_field.placeholder_text = hint
+	# Set node name to provided name for debug mostly
+	new_text_field.name = name
+	# Add field node to the scene tree
+	dataEntryFieldContainer.add_child(new_text_field)
+	# Add field to our dictionary of active fields
+	data_entry_fields.get_or_add(name, new_text_field)
+	# Additionally return a reference to the new field in case it is needed by caller
+	return new_text_field
+	
+## Clear all edit line boxes from the data entry field container in the data entry subwindow
+func clear_data_entry_fields()->void:
+	# Find all line entry field nodes in the UI container
+	for field in dataEntryFieldContainer.get_children():
+		if field is LineEdit:
+			field.queue_free()
+	# Clear our dictionary record
+	data_entry_fields.clear()
+
+
+
+## Confimation button callback for data entry subwindow.
+## Should be overloaded per submenu descendent script.
+func _on_b_conf_data_pressed() -> void:
 	pass # Replace with function body.

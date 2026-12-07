@@ -498,3 +498,22 @@ Item.description
 FROM Biome
 INNER JOIN Deposit ON Biome.biome_key = Deposit.biome_key
 INNER JOIN Item ON Deposit.item_id = Item.item_id;
+
+
+WITH biome_count AS (
+SELECT COUNT(biome_key) AS val
+FROM Biome
+)
+INSERT INTO Biome
+VALUES (
+-- use actual count since 0-indexed
+ (SELECT biome_count.val FROM biome_count),
+ ?, -- biome type
+ ?, -- size
+ ? -- custom name
+ );
+
+SELECT * FROM Biome;
+
+DELETE FROM Biome
+WHERE biome_key = 102 OR biome_key = 101;

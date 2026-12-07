@@ -12,6 +12,7 @@ var logistic_queries : Dictionary = {
 	FROM Deposit
 	ORDER BY deposit_key;
 	""",
+	
 	"BiomeDepositResources" : """
 	-- Could easily be a view also
 	SELECT 
@@ -27,16 +28,32 @@ var logistic_queries : Dictionary = {
 	FROM Biome
 	INNER JOIN Deposit ON Biome.biome_key = Deposit.biome_key
 	INNER JOIN Item ON Deposit.item_id = Item.item_id;
+	""",
+	
+	"AddBiome" : """
+	WITH biome_count AS (
+	SELECT COUNT(biome_key) AS val
+	FROM Biome
+	)
+	INSERT INTO Biome
+	VALUES (
+	-- use actual count since 0-indexed
+	 (SELECT biome_count.val FROM biome_count),
+	 ?, -- biome type
+	 ?, -- size
+	 ? -- custom name
+	 );
 	"""
 }
 
 ## All states of the sub menu
 enum logistic_menu_states {
-	# Shows all biomes on left and clicking any lists attributes on right
+	## Shows all biomes on left and clicking any lists attributes on right
 	BIOMES,
-	# Shows all biomes on left and clicking any lists all deposits it has on right
-	DEPOSITS
-	
+	## Shows all biomes on left and clicking any lists all deposits it has on right
+	DEPOSITS,
+	## Waits for a biome to Add
+	ADD_BIOME
 } 
 ## The current state of the sub menu
 var current_state : logistic_menu_states
@@ -44,7 +61,8 @@ var current_state : logistic_menu_states
 func _ready() -> void:
 	# Reassert the title text on scene ready
 	title.text = "Logistics"
-
+	# Call ancestor ready
+	super._ready()
 
 
 func _on_open(_conn : SQLite) -> void:
@@ -86,15 +104,28 @@ func retrieve_all_deposits(_conn : SQLite)->Array[Dictionary]:
 func retrieve_all_biome_deposit_items(_conn : SQLite)->Array[Dictionary]:
 	return query_and_retrieve(_conn, logistic_queries["BiomeDepositResources"])
 
+## Adds a biome of of the user specified type, size, and name while auto enumerating the key
+func add_new_biome(_conn : SQLite, type : String, size : int, name : String)->void:
+	# Arguments for the biome addition
+	var args : Array = [type, size, name]
+	# Execute query and "catch" error
+	if !_conn.query_with_bindings(logistic_queries["AddBiome"], args):
+		printerr("Could not execute query:\n" + logistic_queries["AddBiome"] + "\nwith args:\n" + str(args))
+	print_debug("Query insert biome execution success.")
+
 
 
 """ Submenu Button Callbacks """
 
+## Show all biomes button
 func _on_b_biomes_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		# Clear the item lists for next thing
 		itemList.clear()
 		itemFocusedList.clear()
+		
+		# Show the item display subwindow (and hide the data entry one)
+		show_item_display()
 		
 		# Set state to biome view
 		current_state = logistic_menu_states.BIOMES
@@ -110,32 +141,84 @@ func _on_b_biomes_toggled(toggled_on: bool) -> void:
 		display_all_biomes(sub_conn)
 
 
-
+## Show all deposit information button
 func _on_b_deposits_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		# Clear the item lists for next thing
 		itemList.clear()
 		itemFocusedList.clear()
 		
+		# Show the item display subwindow (and hide the data entry one)
+		show_item_display()
+		
 		# Set state to biome view
 		current_state = logistic_menu_states.DEPOSITS
 		# Set subtitle appropriately
 		subtitle.text = "Deposits"
-		"""
+		
 		# toggle all other buttons off
 		for btn in get_submenu_buttons():
 			if (btn.name as String).to_lower() != 'b_deposits':
 				(btn as Button).set_pressed(false)
-		"""
+		
 		# call display all biomes method to list biomes on left
 		display_all_biomes(sub_conn)
 		# latest res is already assigned this in parent script
 		# we record a list of the tuples used for the focused item list 
 		focused_item_tuples = retrieve_all_biome_deposit_items(sub_conn)
 	
+	
+	
+## Add a biome button
+func _on_b_add_biome_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		# Clear the item lists for next thing
+		itemList.clear()
+		itemFocusedList.clear()
 		
+		# Show the data entry subwindow (and hide the display one)
+		show_entry_display()
+		
+		# Set state to biome view
+		current_state = logistic_menu_states.ADD_BIOME
+		# Set subtitle appropriately
+		subtitle.text = "Add Biome"
+		
+		# The actual button does not automatically, add any biome
+		# We instead populate the data entry window with edit text lines
+		# We want a field for the biome type, size, and a custom name
+		add_data_entry_field("type_field", "Enter Biome Type [Text]")
+		add_data_entry_field("size_field", "Enter Biome Size [Number]")
+		add_data_entry_field("name_field", "Enter Biome Name [Text]")
+		# We let the user enter the data we need for a biome.
+
+
+
+## Data entry submenu confirmation button
+func _on_b_conf_data_pressed() -> void:
+	# Because of what was written in the button callback, we expect the fields to be 
+	# named what is hardcoded here. If they change we change them here.
+	
+	# Only input accepting states should be checked, of course
+	match current_state:
+		logistic_menu_states.ADD_BIOME:
+			# All information to add a biome has been input so get and sanitize it.
+			var type : String = (data_entry_fields["type_field"] as LineEdit).text.to_lower()
+			var size : int = (data_entry_fields["size_field"] as LineEdit).text.to_int()
+			var name : String = (data_entry_fields["name_field"] as LineEdit).text
+			print_debug(type)
+			print_debug(size)
+			print_debug(name)
+			if (type.is_empty() or size < 1):
+				return # Don't add anything if we aren't given at least a size and type
+			# Add a new biome with the given information through parameterized query
+			add_new_biome(sub_conn, type, size, name)
+			
+
+
 
 """ Other Submenu Callbacks """
+
 ## When an item in the list is double clicked
 func _on_item_list_item_activated(index: int) -> void:
 	# clear the selected item attribute list for next thing

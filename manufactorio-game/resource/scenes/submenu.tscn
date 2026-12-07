@@ -4,7 +4,7 @@
 [ext_resource type="Theme" uid="uid://b123h5w4g1h2k" path="res://resource/gamedata/Themes/ManufactorioTitle.tres" id="2_y8o8b"]
 [ext_resource type="Theme" uid="uid://btsyrqr4j4fn1" path="res://resource/gamedata/Themes/ManufactorioMain.tres" id="3_y8o8b"]
 
-[node name="Submenu" type="Control" unique_id=1772478014 node_paths=PackedStringArray("title", "subtitle", "editText", "itemList", "itemFocusedList", "submenuButtons")]
+[node name="Submenu" type="Control" unique_id=1772478014 node_paths=PackedStringArray("title", "subtitle", "editText", "itemList", "itemFocusedList", "submenuButtons", "itemDisplaySubwindow", "dataEntrySubwindow", "dataEntryFieldContainer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,10 +16,13 @@ size_flags_vertical = 3
 script = ExtResource("1_yi11a")
 title = NodePath("FullPad/VBoxContainer/TitlePad/Title")
 subtitle = NodePath("FullPad/VBoxContainer/SubtitlePad/Subtitle")
-editText = NodePath("FullPad/VBoxContainer/EditTextPad/EditText")
-itemList = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/ItemsPad/ItemList")
-itemFocusedList = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/FocusItemPad/FocusItemList")
+editText = NodePath("FullPad/VBoxContainer/FilterEditTextPad/FilterEditText")
+itemList = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow/ItemsPad/ItemList")
+itemFocusedList = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow/FocusItemPad/FocusItemList")
 submenuButtons = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons")
+itemDisplaySubwindow = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow")
+dataEntrySubwindow = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/FieldEntryWindow")
+dataEntryFieldContainer = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/FieldEntryWindow/DataEntryFieldContainer")
 
 [node name="FullPad" type="MarginContainer" parent="." unique_id=420995262]
 layout_mode = 1
@@ -66,7 +69,7 @@ layout_mode = 2
 theme = ExtResource("3_y8o8b")
 text = "Submenu Subtitle"
 
-[node name="EditTextPad" type="MarginContainer" parent="FullPad/VBoxContainer" unique_id=18183513]
+[node name="FilterEditTextPad" type="MarginContainer" parent="FullPad/VBoxContainer" unique_id=18183513]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.15
@@ -75,7 +78,7 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="EditText" type="LineEdit" parent="FullPad/VBoxContainer/EditTextPad" unique_id=1578579523]
+[node name="FilterEditText" type="LineEdit" parent="FullPad/VBoxContainer/FilterEditTextPad" unique_id=1578579523]
 layout_mode = 2
 placeholder_text = "Enter Filter Here"
 
@@ -94,26 +97,67 @@ size_flags_stretch_ratio = 0.9
 
 [node name="VBoxSubButtons" type="VBoxContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer" unique_id=1978210717]
 layout_mode = 2
+size_flags_stretch_ratio = 0.2
 alignment = 1
 
-[node name="ItemsPad" type="MarginContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer" unique_id=1638229263]
+[node name="RightSideSubContent" type="MarginContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer" unique_id=1931094366]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="ItemDisplayWindow" type="HBoxContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent" unique_id=151890508]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="ItemsPad" type="MarginContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow" unique_id=1638229263]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
 
-[node name="ItemList" type="ItemList" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/ItemsPad" unique_id=1630630777]
+[node name="ItemList" type="ItemList" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow/ItemsPad" unique_id=1630630777]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.8
 
-[node name="FocusItemPad" type="MarginContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer" unique_id=579866945]
+[node name="FocusItemPad" type="MarginContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow" unique_id=579866945]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
 
-[node name="FocusItemList" type="ItemList" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/FocusItemPad" unique_id=192609425]
+[node name="FocusItemList" type="ItemList" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow/FocusItemPad" unique_id=192609425]
 layout_mode = 2
 size_flags_stretch_ratio = 0.8
+
+[node name="FieldEntryWindow" type="MarginContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent" unique_id=154690177]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/FieldEntryWindow" unique_id=10474026]
+layout_mode = 2
+color = Color(0.5882353, 0.5882353, 0.5882353, 1)
+
+[node name="DataEntryFieldContainer" type="VBoxContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/FieldEntryWindow" unique_id=658325133]
+layout_mode = 2
+
+[node name="DataEntryTitlePad" type="MarginContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/FieldEntryWindow/DataEntryFieldContainer" unique_id=1402541377]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="DataEntryTitle" type="Label" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/FieldEntryWindow/DataEntryFieldContainer/DataEntryTitlePad" unique_id=602227623]
+layout_mode = 2
+text = "Data Entry Fields:"
+
+[node name="B_ConfData" type="Button" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/FieldEntryWindow/DataEntryFieldContainer" unique_id=156517336]
+layout_mode = 2
+text = "Enter All"
+
+[connection signal="pressed" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/FieldEntryWindow/DataEntryFieldContainer/B_ConfData" to="." method="_on_b_conf_data_pressed"]

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b6f85nebktkib" path="res://resource/scenes/game_main.gd" id="1_2krmv"]
 [ext_resource type="PackedScene" uid="uid://b7x4nbtfgis54" path="res://resource/scenes/logistics/logistics.tscn" id="1_nxrtf"]
 [ext_resource type="Theme" uid="uid://btsyrqr4j4fn1" path="res://resource/gamedata/Themes/ManufactorioMain.tres" id="2_mjcpr"]
+[ext_resource type="PackedScene" uid="uid://b6oyaqhxepdaf" path="res://resource/scenes/inventory/inventory.tscn" id="4_bo3j8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vl7qt"]
 bg_color = Color(0.2051174, 0.20511746, 0.20511732, 1)
@@ -11,10 +12,11 @@ border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
 
-[node name="MainGame" type="Node2D" unique_id=1777243633 node_paths=PackedStringArray("MainUI", "S_Logistics")]
+[node name="MainGame" type="Node2D" unique_id=1777243633 node_paths=PackedStringArray("MainUI", "S_Logistics", "S_Inventory")]
 script = ExtResource("1_2krmv")
 MainUI = NodePath("MainUI")
 S_Logistics = NodePath("MainUI/HBoxContainer/MainWindow/Logistics")
+S_Inventory = NodePath("MainUI/HBoxContainer/MainWindow/Inventory")
 
 [node name="MainUI" type="Control" parent="." unique_id=610651293]
 propagate_maximum_size = true
@@ -140,5 +142,10 @@ text = "Default View"
 visible = false
 layout_mode = 1
 
+[node name="Inventory" parent="MainUI/HBoxContainer/MainWindow" unique_id=1137856183 instance=ExtResource("4_bo3j8")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons/B_Logistics" to="." method="_on_b_logistics_pressed"]
 [connection signal="toggled" from="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons/B_Logistics" to="." method="_on_b_logistics_toggled"]
+[connection signal="toggled" from="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons/B_Inventory" to="." method="_on_b_inventory_toggled"]

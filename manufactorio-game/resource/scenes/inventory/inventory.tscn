@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b6oyaqhxepdaf"]
+
+[ext_resource type="PackedScene" uid="uid://lr0ua48hu61f" path="res://resource/scenes/submenu.tscn" id="1_t6xq8"]
+[ext_resource type="Script" uid="uid://crdjsk2jbkpu" path="res://resource/scenes/inventory/inventory.gd" id="2_2c6pv"]
+
+[node name="Inventory" unique_id=1772478014 instance=ExtResource("1_t6xq8")]
+script = ExtResource("2_2c6pv")
+
+[node name="Title" parent="FullPad/VBoxContainer/TitlePad" parent_id_path=PackedInt32Array(184683343) index="0" unique_id=1490134676]
+text = "Inventory"
+
+[node name="B_Items" type="Button" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons" parent_id_path=PackedInt32Array(1978210717) index="0" unique_id=985322665]
+layout_mode = 2
+
+[connection signal="toggled" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons/B_Items" to="." method="_on_b_items_toggled"]
+[connection signal="item_activated" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow/ItemsPad/ItemList" to="." method="_on_item_list_item_activated"]

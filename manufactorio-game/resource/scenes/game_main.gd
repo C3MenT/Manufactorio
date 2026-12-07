@@ -12,6 +12,8 @@ connection.
 @export var MainUI : Control
 ## Logistics Screen
 @export var S_Logistics : Submenu
+## Inventory Screen
+@export var S_Inventory : Submenu
 ## etc.
 
 """ Database Members """
@@ -71,3 +73,10 @@ func _on_b_logistics_toggled(toggled_on: bool) -> void:
 		S_Logistics._on_open(_conn)
 	else:
 		S_Logistics._on_close(_conn)
+
+
+func _on_b_inventory_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		S_Inventory._on_open(_conn)
+	else:
+		S_Inventory._on_close(_conn)

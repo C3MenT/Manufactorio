@@ -16,7 +16,7 @@ size_flags_vertical = 3
 script = ExtResource("1_yi11a")
 title = NodePath("FullPad/VBoxContainer/TitlePad/Title")
 subtitle = NodePath("FullPad/VBoxContainer/SubtitlePad/Subtitle")
-editText = NodePath("FullPad/VBoxContainer/FilterEditTextPad/FilterEditText")
+editText = NodePath("FullPad/VBoxContainer/HBoxContainer/FilterEditTextPad/FilterEditText")
 itemList = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow/ItemsPad/ItemList")
 itemFocusedList = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow/FocusItemPad/FocusItemList")
 submenuButtons = NodePath("FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons")
@@ -69,25 +69,36 @@ layout_mode = 2
 theme = ExtResource("3_y8o8b")
 text = "Submenu Subtitle"
 
-[node name="FilterEditTextPad" type="MarginContainer" parent="FullPad/VBoxContainer" unique_id=18183513]
+[node name="HBoxContainer" type="HBoxContainer" parent="FullPad/VBoxContainer" unique_id=19341602]
 layout_mode = 2
+
+[node name="FilterEditTextPad" type="MarginContainer" parent="FullPad/VBoxContainer/HBoxContainer" unique_id=18183513]
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.15
+size_flags_stretch_ratio = 0.8
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="FilterEditText" type="LineEdit" parent="FullPad/VBoxContainer/FilterEditTextPad" unique_id=1578579523]
+[node name="FilterEditText" type="LineEdit" parent="FullPad/VBoxContainer/HBoxContainer/FilterEditTextPad" unique_id=1578579523]
 layout_mode = 2
 placeholder_text = "Enter Filter Here"
+
+[node name="ConfirmFilterButtonPad" type="MarginContainer" parent="FullPad/VBoxContainer/HBoxContainer" unique_id=1750425167]
+layout_mode = 2
+
+[node name="B_ConfirmFilter" type="Button" parent="FullPad/VBoxContainer/HBoxContainer/ConfirmFilterButtonPad" unique_id=1818428777]
+layout_mode = 2
+text = "Search"
 
 [node name="ContentPad" type="MarginContainer" parent="FullPad/VBoxContainer" unique_id=314867157]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/margin_left = 20
+theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
+theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 20
 
 [node name="HBoxContainer" type="HBoxContainer" parent="FullPad/VBoxContainer/ContentPad" unique_id=317496443]
@@ -136,6 +147,7 @@ layout_mode = 2
 size_flags_stretch_ratio = 0.8
 
 [node name="FieldEntryWindow" type="MarginContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent" unique_id=154690177]
+visible = false
 layout_mode = 2
 
 [node name="ColorRect" type="ColorRect" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/FieldEntryWindow" unique_id=10474026]
@@ -160,4 +172,5 @@ text = "Data Entry Fields:"
 layout_mode = 2
 text = "Enter All"
 
+[connection signal="pressed" from="FullPad/VBoxContainer/HBoxContainer/ConfirmFilterButtonPad/B_ConfirmFilter" to="." method="_on_b_confirm_filter_pressed"]
 [connection signal="pressed" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/FieldEntryWindow/DataEntryFieldContainer/B_ConfData" to="." method="_on_b_conf_data_pressed"]

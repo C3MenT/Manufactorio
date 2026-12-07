@@ -1,12 +1,14 @@
 extends Submenu
 class_name LogisticsScreen
 
+## Dictionary of all logistics SQL queries.
 var logistic_queries : Dictionary = {
 	"DumpBiomes" : """
 	SELECT *
 	FROM Biome
 	ORDER BY biome_key;
 	""",
+	
 	"DumpDeposits" : """
 	SELECT *
 	FROM Deposit
@@ -58,6 +60,8 @@ enum logistic_menu_states {
 ## The current state of the sub menu
 var current_state : logistic_menu_states
 
+
+
 func _ready() -> void:
 	# Reassert the title text on scene ready
 	title.text = "Logistics"
@@ -77,6 +81,7 @@ func _on_close(_conn : SQLite) -> void:
 
 
 """ Shorthand Methods and Helpers """
+
 ## Display all the biome names in the item list window
 func display_all_biomes(_conn : SQLite)->void:
 	main_item_tuples = retrieve_all_biomes(_conn)
@@ -85,11 +90,11 @@ func display_all_biomes(_conn : SQLite)->void:
 		biome_names.append(tuple["name"])
 	list_items(biome_names)
 	
-## 
 
 
 
 """ Query Abstraction Methods """
+
 ## Return all the biome relation data
 func retrieve_all_biomes(_conn : SQLite)->Array[Dictionary]:
 	# Query can be here or just specified here like this
@@ -105,9 +110,9 @@ func retrieve_all_biome_deposit_items(_conn : SQLite)->Array[Dictionary]:
 	return query_and_retrieve(_conn, logistic_queries["BiomeDepositResources"])
 
 ## Adds a biome of of the user specified type, size, and name while auto enumerating the key
-func add_new_biome(_conn : SQLite, type : String, size : int, name : String)->void:
+func add_new_biome(_conn : SQLite, b_type : String, b_size : int, b_name : String)->void:
 	# Arguments for the biome addition
-	var args : Array = [type, size, name]
+	var args : Array = [b_type, b_size, b_name]
 	# Execute query and "catch" error
 	if !_conn.query_with_bindings(logistic_queries["AddBiome"], args):
 		printerr("Could not execute query:\n" + logistic_queries["AddBiome"] + "\nwith args:\n" + str(args))
@@ -203,16 +208,16 @@ func _on_b_conf_data_pressed() -> void:
 	match current_state:
 		logistic_menu_states.ADD_BIOME:
 			# All information to add a biome has been input so get and sanitize it.
-			var type : String = (data_entry_fields["type_field"] as LineEdit).text.to_lower()
-			var size : int = (data_entry_fields["size_field"] as LineEdit).text.to_int()
-			var name : String = (data_entry_fields["name_field"] as LineEdit).text
-			print_debug(type)
-			print_debug(size)
-			print_debug(name)
-			if (type.is_empty() or size < 1):
+			var b_type : String = (data_entry_fields["type_field"] as LineEdit).text.to_lower()
+			var b_size : int = (data_entry_fields["size_field"] as LineEdit).text.to_int()
+			var b_name : String = (data_entry_fields["name_field"] as LineEdit).text
+			print_debug(b_type)
+			print_debug(b_size)
+			print_debug(b_name)
+			if (b_type.is_empty() or b_size < 1):
 				return # Don't add anything if we aren't given at least a size and type
 			# Add a new biome with the given information through parameterized query
-			add_new_biome(sub_conn, type, size, name)
+			add_new_biome(sub_conn, b_type, b_size, b_name)
 			
 
 

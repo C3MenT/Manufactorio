@@ -135,18 +135,18 @@ func _on_edit_text_text_set() -> void:
 
 ## Add an edit text line box to the field entry window and return a reference to it.
 ## A name identifier must be provided and an optional display hint for the empty box.
-func add_data_entry_field(name : String, hint : String = "")->LineEdit:
+func add_data_entry_field(f_name : String, f_hint : String = "")->LineEdit:
 	# Instantiate new text entry line
 	var new_text_field : LineEdit = LineEdit.new()
 	# Add a displayed hint if provided
-	if hint != "":
-		new_text_field.placeholder_text = hint
+	if f_hint != "":
+		new_text_field.placeholder_text = f_hint
 	# Set node name to provided name for debug mostly
-	new_text_field.name = name
+	new_text_field.name = f_name
 	# Add field node to the scene tree
 	dataEntryFieldContainer.add_child(new_text_field)
 	# Add field to our dictionary of active fields
-	data_entry_fields.get_or_add(name, new_text_field)
+	data_entry_fields.get_or_add(f_name, new_text_field)
 	# Additionally return a reference to the new field in case it is needed by caller
 	return new_text_field
 	
@@ -164,4 +164,9 @@ func clear_data_entry_fields()->void:
 ## Confimation button callback for data entry subwindow.
 ## Should be overloaded per submenu descendent script.
 func _on_b_conf_data_pressed() -> void:
-	pass # Replace with function body.
+	printerr("Entry confirmation button not implemented for this Submenu.")
+
+## Confirmation button callback for search and filter.
+## Should be overloaded per submenu descendent script.
+func _on_b_confirm_filter_pressed() -> void:
+	printerr("Search/Filter confirmation button not implemented for this Submenu.")

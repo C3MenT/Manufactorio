@@ -11,6 +11,13 @@ text = "Inventory"
 
 [node name="B_Items" type="Button" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons" parent_id_path=PackedInt32Array(1978210717) index="0" unique_id=985322665]
 layout_mode = 2
+text = "Items"
+
+[node name="B_AddItem" type="Button" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons" parent_id_path=PackedInt32Array(1978210717) index="1" unique_id=1930938125]
+layout_mode = 2
+toggle_mode = true
+text = "Add Item"
 
 [connection signal="toggled" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons/B_Items" to="." method="_on_b_items_toggled"]
+[connection signal="toggled" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons/B_AddItem" to="." method="_on_b_add_item_toggled"]
 [connection signal="item_activated" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow/ItemsPad/ItemList" to="." method="_on_item_list_item_activated"]

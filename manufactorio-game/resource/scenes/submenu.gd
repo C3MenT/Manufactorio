@@ -7,7 +7,7 @@ class_name Submenu
 ## The subtitle label
 @export var subtitle : Label
 ## Edit text box
-@export var editText : LineEdit
+@export var searchBar : LineEdit
 ## The item list node for query content displays
 @export var itemList : ItemList
 ## The item list node for any selected item's attributes in the main item list
@@ -160,6 +160,15 @@ func clear_data_entry_fields()->void:
 	data_entry_fields.clear()
 
 
+
+## Function "un-presses" all submenu buttons except for an optional named one
+func raise_all_buttons(except_for : String = "")->void:
+	for button in submenuButtons.get_children():
+		if button is Button and button.name.to_lower() != except_for.to_lower():
+			button.button_pressed = false
+
+
+""" Shared Callbacks """
 
 ## Confimation button callback for data entry subwindow.
 ## Should be overloaded per submenu descendent script.

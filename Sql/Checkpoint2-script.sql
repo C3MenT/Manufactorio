@@ -515,5 +515,19 @@ VALUES (
 
 SELECT * FROM Biome;
 
-DELETE FROM Biome
-WHERE biome_key = 102 OR biome_key = 101;
+
+
+INSERT INTO Item
+VALUES (
+ ?, -- item id
+ ?, -- name
+ ?, -- state (of matter)
+ ?, --  desc
+ ?, -- tier (1-5)
+ ?, -- market value
+ ? -- quantity
+ );
+
+SELECT * FROM Item ORDER BY item_id;
+
+DELETE FROM Item WHERE item_id = 'geode';

@@ -51,43 +51,59 @@ func _ready() -> void:
 func _on_open(_conn : SQLite) -> void:
 	# Show the submenu in scene tree
 	show()
-	# Open connection to database
-	if !_conn.open_db():
-		printerr("Could not open the database.")
-	print_debug("Database opened successfully.")
-	# Get copy of the connection object to our scene
-	sub_conn = _conn
-	# Set our personal flag to track set to true
-	open = true
-	# Clear the item list and the selected item list
-	itemList.clear()
-	itemFocusedList.clear()
+	if !open:
+		# Open connection to database
+		if !_conn.open_db():
+			printerr("Could not open the database.")
+		# Get copy of the connection object to our scene
+		sub_conn = _conn
+		# Set our personal flag to track set to true
+		open = true
+		
+		print_debug("Successfully opened submenu " + str(self) + ".")
+	else:
+		print_debug("Submenu " + str(self) + " is already open...")
 
 ## When the submenu closes
 func _on_close(_conn : SQLite) -> void:
 	# hide ourself in the scene tree
 	hide()
-	# try to close the database
-	if !_conn.close_db():
-		printerr("Couldn't close database.")
-	print_debug("Successfully closed database in " + str(self) + ".")
-	open = false
+	if open:
+		# try to close the database
+		if !_conn.close_db():
+			printerr("Couldn't close database.")
+	
+		# Clear the item list and the selected item list and any data entry
+		itemList.clear()
+		itemFocusedList.clear()
+		clear_data_entry_fields()
+		
+		print_debug("Successfully closed submenu " + str(self) + ".")
+		open = false
+	else:
+		print_debug("Submenu " + str(self) + " is already closed...")
 
 
 
 
 ## Show the Item Display Subwindow. For Use with most display functions.
 func show_item_display()->void:
+	# Clear the item lists for next things to show
+	itemList.clear()
+	itemFocusedList.clear()
+	# Show the item display window
 	itemDisplaySubwindow.show()
-	# hide entry window
+	# Hide entry fields window
 	dataEntrySubwindow.hide()
-	# remove all the text entry fields
-	clear_data_entry_fields()
+	
 	
 ## Show the Data Entry Subwindow. For use with input requiring functions.
 func show_entry_display()->void:
+	# Remove all the text entry fields
+	clear_data_entry_fields()
+	# Show entry fields window
 	dataEntrySubwindow.show()
-	# hide item display window
+	# Hide the item display window
 	itemDisplaySubwindow.hide()
 	
 
@@ -115,7 +131,12 @@ func list_items(items : Array) -> void:
 	# We then populate the ItemList node with a specific list of attributes
 	for item in items:
 		itemList.add_item(item)
-		
+
+## Populate the focused item list (right list) with a list of item details
+func list_item_details(items : Array) -> void:
+	# We then populate the focusedItemList node with a specific list of attributes
+	for item in items:
+		itemFocusedList.add_item(item)
 		
 		
 """ Additional Helpers """

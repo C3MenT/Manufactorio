@@ -10,6 +10,10 @@ connection.
 """ UI Members """
 ## Root of main game menu ui
 @export var MainUI : Control
+## The MainWindow or Submenu container parent
+@export var MainWindow : Control
+## The submenu button container
+@export var SubmenuButtons : VBoxContainer
 ## Logistics Screen
 @export var S_Logistics : Submenu
 ## Inventory Screen
@@ -56,7 +60,25 @@ func PrepareDatabase()->SQLite:
 	return database
 	
 	
-	
+## Function closes all Submenus that are currently open.
+## Optional exception submenu can be passed by name.
+func close_all_open_submenus(except_for : String = "")->void:
+	for submenu in MainWindow.get_children():
+		if submenu is Submenu:
+			if submenu.open and submenu.name != except_for:
+				submenu._on_close(_conn)
+
+
+
+## Function unpresses or toggles out all buttons except for an optional one
+## specified by name.
+func unpress_all_submemu_buttons(except_for : String = "")->void:
+	for button in SubmenuButtons.get_children():
+		if button is Button:
+			if button.name.to_lower() != except_for.to_lower():
+				button.button_pressed = false
+
+
 
 ## When the logistics button is pressed.
 ## Doesn't determine screen switches as they are toggled
@@ -70,13 +92,24 @@ func _on_b_logistics_pressed() -> void:
 ## When the logistic submenu button is toggled (logistic submenu chosen)
 func _on_b_logistics_toggled(toggled_on: bool) -> void:
 	if toggled_on:
+		# Close whatever other Submenu is open if any
+		# We can do this with the helper method or by unpressing all the other buttons
+		# since when toggled off they call their submenu's on_close method also.
+		#close_all_open_submenus()
+		unpress_all_submemu_buttons("b_logistics")
+		
+		# open this one
 		S_Logistics._on_open(_conn)
 	else:
 		S_Logistics._on_close(_conn)
 
-
+## When the inventory submenu button is toggled (inventory submenu chosen)
 func _on_b_inventory_toggled(toggled_on: bool) -> void:
 	if toggled_on:
+		# Close whatever other Submenu is open if any
+		#close_all_open_submenus()
+		unpress_all_submemu_buttons("b_inventory")
+		# open this one
 		S_Inventory._on_open(_conn)
 	else:
 		S_Inventory._on_close(_conn)

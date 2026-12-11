@@ -125,9 +125,8 @@ func add_new_biome(_conn : SQLite, b_type : String, b_size : int, b_name : Strin
 ## Show all biomes button
 func _on_b_biomes_toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		# Clear the item lists for next thing
-		itemList.clear()
-		itemFocusedList.clear()
+		# Extend the buttons again, except this one.
+		raise_all_buttons("b_biomes")
 		
 		# Show the item display subwindow (and hide the data entry one)
 		show_item_display()
@@ -149,9 +148,8 @@ func _on_b_biomes_toggled(toggled_on: bool) -> void:
 ## Show all deposit information button
 func _on_b_deposits_toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		# Clear the item lists for next thing
-		itemList.clear()
-		itemFocusedList.clear()
+		# Extend the buttons again, except this one.
+		raise_all_buttons("b_deposits")
 		
 		# Show the item display subwindow (and hide the data entry one)
 		show_item_display()
@@ -177,9 +175,8 @@ func _on_b_deposits_toggled(toggled_on: bool) -> void:
 ## Add a biome button
 func _on_b_add_biome_toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		# Clear the item lists for next thing
-		itemList.clear()
-		itemFocusedList.clear()
+		# Extend the buttons again, except this one.
+		raise_all_buttons("b_addbiome")
 		
 		# Show the data entry subwindow (and hide the display one)
 		show_entry_display()

@@ -137,6 +137,10 @@ theme_override_constants/margin_bottom = 5
 layout_mode = 2
 size_flags_stretch_ratio = 0.8
 
+[node name="FocusedItemTree" type="Tree" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow/FocusItemPad" unique_id=1798004425]
+visible = false
+layout_mode = 2
+
 [node name="FieldEntryWindow" type="MarginContainer" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent" unique_id=154690177]
 visible = false
 layout_mode = 2

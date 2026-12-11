@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://l7c5c47xico2"]
+
+[ext_resource type="PackedScene" uid="uid://lr0ua48hu61f" path="res://resource/scenes/submenu.tscn" id="1_urstk"]
+[ext_resource type="Script" uid="uid://b43ykum4axmre" path="res://resource/scenes/recipes/recipes.gd" id="2_lbpml"]
+
+[node name="Recipes" unique_id=1772478014 instance=ExtResource("1_urstk")]
+script = ExtResource("2_lbpml")

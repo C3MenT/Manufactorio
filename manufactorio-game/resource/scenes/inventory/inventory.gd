@@ -7,6 +7,18 @@ var inventoryQueries : Dictionary = {
 	SELECT *
 	FROM Item
 	ORDER BY name;
+	""",
+	"AddItem" : """
+	INSERT INTO Item
+	VALUES (
+	 ?, -- item id
+	 ?, -- name
+	 ?, -- state (of matter)
+	 ?, --  desc
+	 ?, -- tier (1-5)
+	 ?, -- market value
+	 ? -- quantity
+	 );
 	"""
 }
 ## All submenu states
@@ -70,10 +82,6 @@ func _on_b_items_toggled(toggled_on: bool) -> void:
 		# Extend the buttons again.
 		raise_all_buttons("b_items")
 		
-		# Clear the item lists for next thing
-		itemList.clear()
-		itemFocusedList.clear()
-		
 		# Show the item display subwindow (and hide the data entry one)
 		show_item_display()
 		
@@ -90,10 +98,6 @@ func _on_b_add_item_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		# Extend the buttons again.
 		raise_all_buttons("b_additem")
-				
-		# Clear the item lists for next thing
-		itemList.clear()
-		itemFocusedList.clear()
 		
 		# Show the item display subwindow (and hide the data entry one)
 		show_entry_display()
@@ -102,7 +106,42 @@ func _on_b_add_item_toggled(toggled_on: bool) -> void:
 		current_state = inventoryStates.ADD_ITEMS
 		# Set subtitle appropriately
 		subtitle.text = "Add Items"
+		
+		# The actual button does not automatically, add any biome
+		# We instead populate the data entry window with edit text lines
+		# We want a field for the item id, name, state, desc, tier, market val.
+		add_data_entry_field("id_field", "Enter Item ID [Text]")
+		add_data_entry_field("name_field", "Enter Item Name [Text]")
+		add_data_entry_field("state_field", "Enter Item State of Matter [solid/liquid/gas]")
+		add_data_entry_field("desc_field", "Enter Item Description [Text]")
+		add_data_entry_field("tier_field", "Enter Item Tier [1/2/3/4/5]")
+		add_data_entry_field("market_val_field", "Enter Item Market Value $[#.##]")
+		# We let the user enter the data we need for a item.
 
+
+
+## Data entry submenu confirmation button
+func _on_b_conf_data_pressed() -> void:
+	# Because of what was written in the button callback, we expect the fields to be 
+	# named what is hardcoded here. If they change we change them here.
+	
+	# Only input accepting states should be checked, of course
+	match current_state:
+		inventoryStates.ADD_ITEMS:
+			# All information to add a item has been input so get and sanitize it.
+			var i_id : String = (data_entry_fields["id_field"] as LineEdit).text.to_lower()
+			var i_name : String = (data_entry_fields["name_field"] as LineEdit).text
+			var i_state : String = (data_entry_fields["state_field"] as LineEdit).text.to_lower()
+			var i_desc : String = (data_entry_fields["desc_field"] as LineEdit).text
+			var i_tier : int = (data_entry_fields["tier_field"] as LineEdit).text.to_int()
+			var i_val : float = (data_entry_fields["market_val_field"] as LineEdit).text.to_float()
+			
+			if (i_id.is_empty() or i_name.is_empty() or i_val == 0):
+				return # Don't add anything if we aren't given at least an id, name, and value
+			# Add a new item with the given information through parameterized query
+			var args = [i_id, i_name, i_state, i_desc, i_tier, i_val]
+			sub_conn.query_with_bindings(inventoryQueries["AddItem"], args)
+			
 
 
 """ Other Submenu Callbacks """
@@ -115,14 +154,21 @@ func _on_item_list_item_activated(index: int) -> void:
 	## Selected row in the main item list UI.
 	## This should follow the order of whatever query populated it
 	var selected_row : Dictionary = main_item_tuples[index]
+	#print_debug(selected_row)
+	#print_debug(selected_row.size())
+	
+	## An array of what strings to display on the right list
+	var item_details : Array[String]
 	
 	# Find what state the sub menu is in and do appropriate thing
 	# upon an item being selected or "focused"
 	match current_state:
 		inventoryStates.ITEMS:
 			for i in range(selected_row.size()):
-				itemFocusedList.add_item(selected_row.keys()[i] + " : " + str(selected_row.values()[i]))
-		
+				item_details.append(str(selected_row.keys()[i]) + " : " + str(selected_row.values()[i]))
+	
+	# use our helper to put all text into UI node
+	list_item_details(item_details)
 
 
 func _on_b_confirm_filter_pressed() -> void:

@@ -12,9 +12,11 @@ border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
 
-[node name="MainGame" type="Node2D" unique_id=1777243633 node_paths=PackedStringArray("MainUI", "S_Logistics", "S_Inventory")]
+[node name="MainGame" type="Node2D" unique_id=1777243633 node_paths=PackedStringArray("MainUI", "MainWindow", "SubmenuButtons", "S_Logistics", "S_Inventory")]
 script = ExtResource("1_2krmv")
 MainUI = NodePath("MainUI")
+MainWindow = NodePath("MainUI/HBoxContainer/MainWindow")
+SubmenuButtons = NodePath("MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons")
 S_Logistics = NodePath("MainUI/HBoxContainer/MainWindow/Logistics")
 S_Inventory = NodePath("MainUI/HBoxContainer/MainWindow/Inventory")
 

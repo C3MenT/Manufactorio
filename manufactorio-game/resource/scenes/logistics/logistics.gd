@@ -45,6 +45,28 @@ var logistic_queries : Dictionary = {
 	 ?, -- size
 	 ? -- custom name
 	 );
+	""",
+	"Extractor Overview" : """
+	-- Query 4: Extractor Overview 
+	-- Submenu: Logistics 
+	-- Button: View Extractors 
+	-- Input: None 
+	-- Left Panel: Extractor Key 
+	-- Right Panel: Biome Name, Item Name, Deposit Key, 
+	--              Purity, Power Consumption, Efficiency 
+	select E.extractor_key, 
+	    B.name as biome_name, 
+	    I.name as item_name, 
+	    D.deposit_key, 
+	    D.purity, 
+	    E.power_consumption, 
+	    E.efficiency 
+	from Extractor E, Extractions X, Deposit D, Biome B, Item I 
+	where E.extractor_key = X.extractor_key 
+	    and X.deposit_key = D.deposit_key 
+	    and D.biome_key = B.biome_key 
+	    and D.item_id = I.item_id 
+	order by E.extractor_key; 
 	"""
 }
 
@@ -55,7 +77,9 @@ enum logistic_menu_states {
 	## Shows all biomes on left and clicking any lists all deposits it has on right
 	DEPOSITS,
 	## Waits for a biome to Add
-	ADD_BIOME
+	ADD_BIOME,
+	## Lists Extractors on the left and their data on the right
+	EXTRACTORS
 } 
 ## The current state of the sub menu
 var current_state : logistic_menu_states
@@ -119,7 +143,9 @@ func add_new_biome(_conn : SQLite, b_type : String, b_size : int, b_name : Strin
 		printerr("Could not execute query:\n" + logistic_queries["AddBiome"] + "\nwith args:\n" + str(args))
 	print_debug("Query insert biome execution success.")
 
-
+## Function gets all relevant extraction information
+func get_extraction_overview(_conn : SQLite)->Array[Dictionary]:
+	return query_and_retrieve(_conn, logistic_queries["Extractor Overview"])
 
 """ Submenu Button Callbacks """
 
@@ -202,6 +228,29 @@ func _on_b_add_biome_toggled(toggled_on: bool) -> void:
 
 
 
+func _on_b_extractors_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		# Extend the buttons again, except this one.
+		raise_all_buttons("b_extractors")
+		
+		# Show the item display subwindow (and hide the data entry one)
+		show_item_display()
+		
+		# Set state to biome view
+		current_state = logistic_menu_states.EXTRACTORS
+		# Set subtitle appropriately
+		subtitle.text = "Extractor Overview"
+		
+		# Get extraction overview relation return
+		main_item_tuples = get_extraction_overview(sub_conn)
+		# Strip extractor names
+		var ext_names : Array
+		for tup in main_item_tuples:
+			ext_names.append(tup["extractor_key"])
+		list_items(ext_names)
+	else:
+		hide_item_display()
+
 """ Other Submenu Callbacks """
 
 
@@ -253,5 +302,14 @@ func _on_item_list_item_activated(index: int) -> void:
 				if tup["biome_key"] == selected_row["biome_key"]:
 					itemFocusedList.add_item(str(tup["deposit_key"]) + " - Holds: " + tup["item_name"] + " Purity: " + str(tup["purity"]))
 			
-		
+		logistic_menu_states.EXTRACTORS:
+			# We list the chosen extractor's relevant data\
+			var what_to_list : Array
+			what_to_list.append("In Biome: " + selected_row["biome_name"])
+			what_to_list.append("Extracting: " + selected_row["item_name"])
+			what_to_list.append("Deposit Key: " + str(selected_row["deposit_key"]))
+			what_to_list.append("Purity: " + str(selected_row["purity"]))
+			what_to_list.append("Power Consumption: " + str(selected_row["power_consumption"]))
+			what_to_list.append("Efficiency: " + str(selected_row["efficiency"]))
+			list_item_details(what_to_list)
 		

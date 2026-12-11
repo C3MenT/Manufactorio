@@ -27,6 +27,10 @@ text = "Deposits"
 layout_mode = 2
 text = "Add Biome"
 
+[node name="B_Extractors" type="Button" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons" parent_id_path=PackedInt32Array(1978210717) index="3" unique_id=365675099]
+layout_mode = 2
+text = "Extraction"
+
 [node name="FocusItemPad" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow" parent_id_path=PackedInt32Array(151890508) index="1" unique_id=579866945]
 theme_override_constants/margin_left = 0
 theme_override_constants/margin_right = 10
@@ -34,4 +38,4 @@ theme_override_constants/margin_right = 10
 [connection signal="toggled" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons/B_Biomes" to="." method="_on_b_biomes_toggled"]
 [connection signal="toggled" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons/B_Deposits" to="." method="_on_b_deposits_toggled"]
 [connection signal="toggled" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons/B_AddBiome" to="." method="_on_b_add_biome_toggled"]
-[connection signal="item_activated" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow/ItemsPad/ItemList" to="." method="_on_item_list_item_activated"]
+[connection signal="toggled" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons/B_Extractors" to="." method="_on_b_extractors_toggled"]

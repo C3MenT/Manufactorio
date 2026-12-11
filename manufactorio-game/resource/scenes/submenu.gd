@@ -139,7 +139,7 @@ func query_and_retrieve(_conn : SQLite, sql : String)->Array[Dictionary]:
 func list_items(items : Array) -> void:
 	# We then populate the ItemList node with a specific list of attributes
 	for item in items:
-		itemList.add_item(item)
+		itemList.add_item(str(item))
 
 ## Populate the focused item list (right list) with a list of item details
 func list_item_details(items : Array) -> void:

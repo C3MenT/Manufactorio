@@ -9,15 +9,14 @@ var inventoryQueries : Dictionary = {
 	ORDER BY name;
 	""",
 	"AddItem" : """
-	INSERT INTO Item
+	INSERT INTO Item (item_id, name, state, description, tier, market_value)
 	VALUES (
 	 ?, -- item id
 	 ?, -- name
 	 ?, -- state (of matter)
 	 ?, --  desc
 	 ?, -- tier (1-5)
-	 ?, -- market value
-	 ? -- quantity
+	 ? -- market value
 	 );
 	"""
 }
@@ -150,7 +149,12 @@ func _on_b_conf_data_pressed() -> void:
 				return # Don't add anything if we aren't given at least an id, name, and value
 			# Add a new item with the given information through parameterized query
 			var args = [i_id, i_name, i_state, i_desc, i_tier, i_val]
-			sub_conn.query_with_bindings(inventoryQueries["AddItem"], args)
+			# Attempt the add query with params
+			if sub_conn.query_with_bindings(inventoryQueries["AddItem"], args):
+				print_debug("Item added successfully.")
+			else:
+				printerr("Query failed, Item not added")
+				
 			
 
 

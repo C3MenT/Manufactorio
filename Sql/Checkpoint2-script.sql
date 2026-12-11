@@ -517,15 +517,14 @@ SELECT * FROM Biome;
 
 
 
-INSERT INTO Item
+INSERT INTO Item (item_id, name, state, description, tier, market_value)
 VALUES (
  ?, -- item id
  ?, -- name
  ?, -- state (of matter)
- ?, -- desc
+ ?, --  desc
  ?, -- tier (1-5)
- ?, -- market value
- ? -- quantity
+ ? -- market value
  );
 
 SELECT * FROM Item ORDER BY item_id;

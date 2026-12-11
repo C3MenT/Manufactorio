@@ -5,6 +5,7 @@
 [ext_resource type="Theme" uid="uid://btsyrqr4j4fn1" path="res://resource/gamedata/Themes/ManufactorioMain.tres" id="2_mjcpr"]
 [ext_resource type="PackedScene" uid="uid://b6oyaqhxepdaf" path="res://resource/scenes/inventory/inventory.tscn" id="4_bo3j8"]
 [ext_resource type="PackedScene" uid="uid://l7c5c47xico2" path="res://resource/scenes/recipes/recipes.tscn" id="5_lc5sl"]
+[ext_resource type="PackedScene" uid="uid://c0l43d1ybsdyb" path="res://resource/scenes/market/market.tscn" id="6_0o4do"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vl7qt"]
 bg_color = Color(0.2051174, 0.20511746, 0.20511732, 1)
@@ -13,7 +14,7 @@ border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
 
-[node name="MainGame" type="Node2D" unique_id=1777243633 node_paths=PackedStringArray("MainUI", "MainWindow", "SubmenuButtons", "S_Logistics", "S_Inventory", "S_Recipe")]
+[node name="MainGame" type="Node2D" unique_id=1777243633 node_paths=PackedStringArray("MainUI", "MainWindow", "SubmenuButtons", "S_Logistics", "S_Inventory", "S_Recipe", "S_Market")]
 script = ExtResource("1_2krmv")
 MainUI = NodePath("MainUI")
 MainWindow = NodePath("MainUI/HBoxContainer/MainWindow")
@@ -21,6 +22,7 @@ SubmenuButtons = NodePath("MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButton
 S_Logistics = NodePath("MainUI/HBoxContainer/MainWindow/Logistics")
 S_Inventory = NodePath("MainUI/HBoxContainer/MainWindow/Inventory")
 S_Recipe = NodePath("MainUI/HBoxContainer/MainWindow/Recipes")
+S_Market = NodePath("MainUI/HBoxContainer/MainWindow/Market")
 
 [node name="MainUI" type="Control" parent="." unique_id=610651293]
 propagate_maximum_size = true
@@ -154,7 +156,12 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
+[node name="Market" parent="MainUI/HBoxContainer/MainWindow" unique_id=85510468 instance=ExtResource("6_0o4do")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons/B_Logistics" to="." method="_on_b_logistics_pressed"]
 [connection signal="toggled" from="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons/B_Logistics" to="." method="_on_b_logistics_toggled"]
 [connection signal="toggled" from="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons/B_Inventory" to="." method="_on_b_inventory_toggled"]
 [connection signal="toggled" from="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons/B_Recipes" to="." method="_on_b_recipes_toggled"]
+[connection signal="toggled" from="MainUI/HBoxContainer/Sidebar/VBoxContainer/MenuButtons/B_Market" to="." method="_on_b_market_toggled"]

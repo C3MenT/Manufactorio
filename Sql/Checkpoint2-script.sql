@@ -539,3 +539,19 @@ INNER JOIN Product ON Recipe.product_key = Product.product_key
 INNER JOIN Item ON Item.item_id = Product.item_id
 ORDER BY item_id;
 
+
+
+
+SELECT *
+FROM Manufacturer;
+
+SELECT transaction_key, Item.item_id AS item_id, Item.name AS item_name, Buyer.name AS buyer_name, Manufacturer.name AS manuf_name, Market.value AS price, Market.amnt_bought AS quantity
+FROM Market
+INNER JOIN Item ON Item.item_id = Market.item_id
+INNER JOIN Manufacturer ON Manufacturer.manufacturer_key = Market.manufacturer_key
+INNER JOIN Buyer ON Buyer.buyer_key = Market.buyer_key
+WHERE manuf_name = ?
+ORDER BY manuf_name, buyer_name;
+
+
+

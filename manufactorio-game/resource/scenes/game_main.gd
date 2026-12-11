@@ -20,6 +20,8 @@ connection.
 @export var S_Inventory : Submenu
 ## Recipe Screen
 @export var S_Recipe : Submenu
+## Market Screen
+@export var S_Market : Submenu
 
 ## etc.
 
@@ -99,7 +101,7 @@ func _on_b_logistics_toggled(toggled_on: bool) -> void:
 		# We can do this with the helper method or by unpressing all the other buttons
 		# since when toggled off they call their submenu's on_close method also.
 		#close_all_open_submenus()
-		unpress_all_submemu_buttons("b_logistics")
+		unpress_all_submemu_buttons("B_Logistics")
 		
 		# open this one
 		S_Logistics._on_open(_conn)
@@ -111,7 +113,7 @@ func _on_b_inventory_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		# Close whatever other Submenu is open if any
 		#close_all_open_submenus()
-		unpress_all_submemu_buttons("b_inventory")
+		unpress_all_submemu_buttons("B_Inventory")
 		# open this one
 		S_Inventory._on_open(_conn)
 	else:
@@ -122,8 +124,19 @@ func _on_b_recipes_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		# Close whatever other Submenu is open if any
 		#close_all_open_submenus()
-		unpress_all_submemu_buttons("b_recipe")
+		unpress_all_submemu_buttons("B_Recipes")
 		# open this one
 		S_Recipe._on_open(_conn)
 	else:
 		S_Recipe._on_close(_conn)
+
+
+func _on_b_market_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		# Close whatever other Submenu is open if any
+		#close_all_open_submenus()
+		unpress_all_submemu_buttons("B_Market")
+		# open this one
+		S_Market._on_open(_conn)
+	else:
+		S_Market._on_close(_conn)

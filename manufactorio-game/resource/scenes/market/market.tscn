@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c0l43d1ybsdyb"]
+
+[ext_resource type="PackedScene" uid="uid://lr0ua48hu61f" path="res://resource/scenes/submenu.tscn" id="1_ylmsl"]
+[ext_resource type="Script" uid="uid://dmggwmhr7yqtc" path="res://resource/scenes/market/market.gd" id="2_2863k"]
+
+[node name="Market" unique_id=1772478014 instance=ExtResource("1_ylmsl")]
+script = ExtResource("2_2863k")
+
+[node name="B_Transactions" type="Button" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons" parent_id_path=PackedInt32Array(1978210717) index="0" unique_id=1385964630]
+layout_mode = 2
+text = "Transactions"
+
+[connection signal="toggled" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons/B_Transactions" to="." method="_on_b_transactions_toggled"]

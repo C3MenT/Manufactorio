@@ -148,6 +148,7 @@ func list_item_details(items : Array) -> void:
 		itemFocusedList.add_item(item)
 		
 		
+		
 """ Additional Helpers """
 
 
@@ -160,7 +161,7 @@ func get_submenu_buttons()->Array:
 ## When text is confirmed in the top filter edit text line by the user.
 func _on_edit_text_text_set() -> void:
 	pass # Replace with function body.
-	
+
 
 
 ## Add an edit text line box to the field entry window and return a reference to it.
@@ -179,6 +180,8 @@ func add_data_entry_field(f_name : String, f_hint : String = "")->LineEdit:
 	data_entry_fields.get_or_add(f_name, new_text_field)
 	# Additionally return a reference to the new field in case it is needed by caller
 	return new_text_field
+	
+	
 	
 ## Clear all edit line boxes from the data entry field container in the data entry subwindow
 func clear_data_entry_fields()->void:
@@ -209,3 +212,7 @@ func _on_b_conf_data_pressed() -> void:
 ## Should be overloaded per submenu descendent script.
 func _on_b_confirm_filter_pressed() -> void:
 	printerr("Search/Filter confirmation button not implemented for this Submenu.")
+
+## When items in the item list are double clicked or pressed enter on while highlighted
+func _on_item_list_item_activated(index: int) -> void:
+	pass # Replace with function body.

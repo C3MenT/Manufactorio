@@ -168,4 +168,5 @@ layout_mode = 2
 text = "Enter All"
 
 [connection signal="pressed" from="FullPad/VBoxContainer/HBoxContainer/ConfirmFilterButtonPad/B_ConfirmFilter" to="." method="_on_b_confirm_filter_pressed"]
+[connection signal="item_activated" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow/ItemsPad/ItemList" to="." method="_on_item_list_item_activated"]
 [connection signal="pressed" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/FieldEntryWindow/DataEntryFieldContainer/B_ConfData" to="." method="_on_b_conf_data_pressed"]

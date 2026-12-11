@@ -93,7 +93,7 @@ func _on_b_items_toggled(toggled_on: bool) -> void:
 	else:
 		# Otherwise hide the item display
 		hide_item_display()
-		
+
 
 
 func _on_b_add_item_toggled(toggled_on: bool) -> void:

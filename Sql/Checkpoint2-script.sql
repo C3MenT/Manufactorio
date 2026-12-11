@@ -530,3 +530,12 @@ VALUES (
 SELECT * FROM Item ORDER BY item_id;
 
 DELETE FROM Item WHERE item_id = 'geode';
+
+
+
+SELECT Item.item_id AS item_id, Recipe.recipe_key AS recipe_key, Item.name AS item_name, Recipe.name AS recipe_name, Product.base_yield as yield
+FROM Recipe
+INNER JOIN Product ON Recipe.product_key = Product.product_key
+INNER JOIN Item ON Item.item_id = Product.item_id
+ORDER BY item_id;
+

@@ -18,6 +18,9 @@ connection.
 @export var S_Logistics : Submenu
 ## Inventory Screen
 @export var S_Inventory : Submenu
+## Recipe Screen
+@export var S_Recipe : Submenu
+
 ## etc.
 
 """ Database Members """
@@ -113,3 +116,14 @@ func _on_b_inventory_toggled(toggled_on: bool) -> void:
 		S_Inventory._on_open(_conn)
 	else:
 		S_Inventory._on_close(_conn)
+
+## When the recipe submenu button is toggled (recipe submenu chosen)
+func _on_b_recipes_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		# Close whatever other Submenu is open if any
+		#close_all_open_submenus()
+		unpress_all_submemu_buttons("b_recipe")
+		# open this one
+		S_Recipe._on_open(_conn)
+	else:
+		S_Recipe._on_close(_conn)

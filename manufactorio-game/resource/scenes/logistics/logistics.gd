@@ -80,6 +80,7 @@ func _on_close(_conn : SQLite) -> void:
 
 
 
+
 """ Shorthand Methods and Helpers """
 
 ## Display all the biome names in the item list window
@@ -143,6 +144,8 @@ func _on_b_biomes_toggled(toggled_on: bool) -> void:
 		"""
 		# call display all biomes method
 		display_all_biomes(sub_conn)
+	else:
+		hide_item_display()
 
 
 ## Show all deposit information button
@@ -169,7 +172,8 @@ func _on_b_deposits_toggled(toggled_on: bool) -> void:
 		# latest res is already assigned this in parent script
 		# we record a list of the tuples used for the focused item list 
 		focused_item_tuples = retrieve_all_biome_deposit_items(sub_conn)
-	
+	else:
+		hide_item_display()
 	
 	
 ## Add a biome button
@@ -193,10 +197,16 @@ func _on_b_add_biome_toggled(toggled_on: bool) -> void:
 		add_data_entry_field("size_field", "Enter Biome Size [Number]")
 		add_data_entry_field("name_field", "Enter Biome Name [Text]")
 		# We let the user enter the data we need for a biome.
+	else:
+		hide_entry_display()
 
 
 
-## Data entry submenu confirmation button
+""" Other Submenu Callbacks """
+
+
+
+## Data entry submenu confirmation button. 
 func _on_b_conf_data_pressed() -> void:
 	# Because of what was written in the button callback, we expect the fields to be 
 	# named what is hardcoded here. If they change we change them here.
@@ -217,9 +227,6 @@ func _on_b_conf_data_pressed() -> void:
 			add_new_biome(sub_conn, b_type, b_size, b_name)
 			
 
-
-
-""" Other Submenu Callbacks """
 
 ## When an item in the list is double clicked
 func _on_item_list_item_activated(index: int) -> void:

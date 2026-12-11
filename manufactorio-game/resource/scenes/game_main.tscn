@@ -125,7 +125,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="MainUI/HBoxContainer/MainWindow/DefaultView" unique_id=102147447]
+[node name="BackgroundText" type="Label" parent="MainUI/HBoxContainer/MainWindow/DefaultView" unique_id=102147447]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -138,7 +138,7 @@ offset_right = 95.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Default View"
+text = "Manufactorio"
 
 [node name="Logistics" parent="MainUI/HBoxContainer/MainWindow" unique_id=1772478014 instance=ExtResource("1_nxrtf")]
 visible = false

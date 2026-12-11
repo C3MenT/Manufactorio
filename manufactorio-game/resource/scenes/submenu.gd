@@ -80,6 +80,7 @@ func _on_close(_conn : SQLite) -> void:
 		
 		print_debug("Successfully closed submenu " + str(self) + ".")
 		open = false
+		raise_all_buttons()
 	else:
 		print_debug("Submenu " + str(self) + " is already closed...")
 
@@ -88,25 +89,33 @@ func _on_close(_conn : SQLite) -> void:
 
 ## Show the Item Display Subwindow. For Use with most display functions.
 func show_item_display()->void:
+	# Hide the entry display in case it's shown
+	hide_entry_display()
+	# Show the item display window
+	itemDisplaySubwindow.show()
+	
+## Hide the Item Display Subwindow.
+func hide_item_display()->void:
+	# Hide entry fields window
+	itemDisplaySubwindow.hide()
 	# Clear the item lists for next things to show
 	itemList.clear()
 	itemFocusedList.clear()
-	# Show the item display window
-	itemDisplaySubwindow.show()
-	# Hide entry fields window
-	dataEntrySubwindow.hide()
-	
 	
 ## Show the Data Entry Subwindow. For use with input requiring functions.
 func show_entry_display()->void:
-	# Remove all the text entry fields
-	clear_data_entry_fields()
+	# Hide the item display in case it's shown
+	hide_item_display()
 	# Show entry fields window
 	dataEntrySubwindow.show()
-	# Hide the item display window
-	itemDisplaySubwindow.hide()
 	
-
+## Hide the entry display Subwindow and drop entry fields
+func hide_entry_display()->void:
+	# Hide the item display window
+	dataEntrySubwindow.hide()
+	# Remove all the text entry fields
+	clear_data_entry_fields()
+	
 
 ## Query and retrieve result as a list of dictionaries.
 ## All shorthand functions that get the result of subqueries

@@ -91,6 +91,9 @@ func _on_b_items_toggled(toggled_on: bool) -> void:
 		subtitle.text = "Items"
 		# Populate the main item list with item names
 		display_all_items(sub_conn)
+	else:
+		# Otherwise hide the item display
+		hide_item_display()
 		
 
 
@@ -117,6 +120,13 @@ func _on_b_add_item_toggled(toggled_on: bool) -> void:
 		add_data_entry_field("tier_field", "Enter Item Tier [1/2/3/4/5]")
 		add_data_entry_field("market_val_field", "Enter Item Market Value $[#.##]")
 		# We let the user enter the data we need for a item.
+	else:
+		# Otherwise hide the entry display
+		hide_entry_display()
+
+
+
+""" Other Callbacks """
 
 
 

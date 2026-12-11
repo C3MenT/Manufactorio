@@ -522,7 +522,7 @@ VALUES (
  ?, -- item id
  ?, -- name
  ?, -- state (of matter)
- ?, --  desc
+ ?, -- desc
  ?, -- tier (1-5)
  ?, -- market value
  ? -- quantity

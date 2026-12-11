@@ -14,7 +14,8 @@ var recipeQueries : Dictionary = {
 ## All submenu states
 enum recipeStates {
 	## Shows all items currently owned and information about them.
-	RECIPES
+	RECIPES,
+	RECIPE_TREES
 }
 ## Current state of the inventory Submenu
 var current_state : recipeStates
@@ -77,6 +78,25 @@ func _on_b_recipes_toggled(toggled_on: bool) -> void:
 		hide_item_display()
 
 
+
+func _on_b_recipe_tree_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		# Show item display subwindow
+		show_item_display()
+		
+		# Set state to items view
+		current_state = recipeStates.RECIPE_TREES
+		# Set subtitle appropriately
+		subtitle.text = "Recipe Trees"
+		
+		# Display all recipe data
+		display_all_recipes()
+		
+	else:
+		hide_item_display()
+
+
+
 """ Other Callbacks """
 
 ## When an item in the list is double clicked
@@ -98,7 +118,10 @@ func _on_item_list_item_activated(index: int) -> void:
 	match current_state:
 		recipeStates.RECIPES:
 			item_details = ["Creates x" + str(selected_row["yield"]) + " " + str(selected_row["item_name"])]
-			
+		recipeStates.RECIPE_TREES:
+			return # early return to prevent using item list
+	
+		
 	print_debug(item_details)
 	# use our helper to put all text into UI node
 	list_item_details(item_details)

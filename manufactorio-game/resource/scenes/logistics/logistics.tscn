@@ -29,11 +29,14 @@ text = "Add Biome"
 
 [node name="B_Extractors" type="Button" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons" parent_id_path=PackedInt32Array(1978210717) index="3" unique_id=365675099]
 layout_mode = 2
-text = "Extraction"
+text = "Extraction "
 
 [node name="FocusItemPad" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent/ItemDisplayWindow" parent_id_path=PackedInt32Array(151890508) index="1" unique_id=579866945]
 theme_override_constants/margin_left = 0
 theme_override_constants/margin_right = 10
+
+[node name="FieldEntryWindow" parent="FullPad/VBoxContainer/ContentPad/HBoxContainer/RightSideSubContent" parent_id_path=PackedInt32Array(1931094366) index="1" unique_id=154690177]
+visible = true
 
 [connection signal="toggled" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons/B_Biomes" to="." method="_on_b_biomes_toggled"]
 [connection signal="toggled" from="FullPad/VBoxContainer/ContentPad/HBoxContainer/VBoxSubButtons/B_Deposits" to="." method="_on_b_deposits_toggled"]

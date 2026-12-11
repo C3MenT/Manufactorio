@@ -12,6 +12,8 @@ class_name Submenu
 @export var itemList : ItemList
 ## The item list node for any selected item's attributes in the main item list
 @export var itemFocusedList : ItemList
+## The item tree node for item data that benefits from a tree display structure
+@export var itemFocusedTree : Tree
 ## Submenu buttons
 @export var submenuButtons : VBoxContainer
 ## Item display Sub Window, should be shown by default
